@@ -1,6 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { Product } from "../../types";
-import type { RootState } from "../../store";
 
 interface InitialState {
     value : Product;

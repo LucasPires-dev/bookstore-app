@@ -1,6 +1,7 @@
 // src/features/products/productsSlice.ts
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
+import { API_URL } from "../../config";
 
 interface Category {
   title: string;
@@ -51,7 +52,7 @@ const initialState: ProductsState = {
 export const fetchProducts = createAsyncThunk<ApiResponse, number>(
   'products/fetchProducts',
   async (page: number) => {
-    const response = await axios.get(`http://localhost:8000/api/products/?page=${page}`);
+    const response = await axios.get(`${API_URL}/api/products/?page=${page}`);
     return {
       ...response.data,
       currentPage: page, // Adicionamos manualmente à resposta

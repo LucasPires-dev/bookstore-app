@@ -4,12 +4,8 @@ import { Container } from '../../styles/GlobalStyles';
 import { useDispatch, useSelector } from 'react-redux';
 import type { AppDispatch, RootState } from '../../store';
 import { formatarPrecoEmReais } from '../../utils';
-import { ButtonCard, CardPrice } from '../Home/styles';
-import { Link } from 'react-router-dom';
 import { Button, Description, ImageWrapper, Info, Price, ProductDetailContainer, ProductImage, SmallText, Title } from './styles';
 import { addProduct } from '../../features/cart/cartSlice';
-import type { Cart } from '../../types';
-import styled from 'styled-components';
 
 
 const ProductDetail: React.FC = () => {

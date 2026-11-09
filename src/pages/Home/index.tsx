@@ -32,6 +32,8 @@ const Home: React.FC = () => {
   return (
     <Container>
       <Title>Produtos em destaque</Title>
+      {loading && <p>Carregando produtos...</p>}
+      {error && <p>Não foi possível carregar os produtos.</p>}
       <GridProducts className="product-grid"> 
         { products && products.map(product => (
           <CardProduct key={product.id} className="product-card">

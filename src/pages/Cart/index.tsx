@@ -21,6 +21,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { cleanCart, decrementProduct, removeCart, updateQuantity } from "../../features/cart/cartSlice";
 import { formatarPrecoEmReais } from "../../utils";
 import axios from "axios";
+import { API_URL } from "../../config";
 
 export default function Cart() {
   const CartProducts = useSelector((state: RootState) => state.cart.value);
@@ -40,7 +41,7 @@ export default function Cart() {
       setLoading(true);
 
       const res = await axios.post(
-        "http://localhost:8000/api/orders/",
+        `${API_URL}/api/orders/`,
         {
           status: "pending",
           items: CartProducts.map(item => ({

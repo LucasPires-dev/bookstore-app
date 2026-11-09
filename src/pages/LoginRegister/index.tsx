@@ -6,6 +6,7 @@ import { useDispatch } from "react-redux";
 import type { AppDispatch } from "../../store";
 import { addToken } from "../../features/token/tokenSlice";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 
 interface ResponseLogin {
     data: {
@@ -27,8 +28,8 @@ export default function LoginRegister() {
   });
   const [error, setError] = useState("");
 
-  const LOGIN_URL = "http://localhost:8000/api/token/";
-  const REGISTER_URL = "http://localhost:8000/api/users/register/";
+  const LOGIN_URL = `${API_URL}/api/token/`;
+  const REGISTER_URL = `${API_URL}/api/users/register/`;
 
   const dispatch = useDispatch<AppDispatch>()
   const navigate = useNavigate();
